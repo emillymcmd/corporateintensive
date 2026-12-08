@@ -71,6 +71,10 @@ async function load() {
     return;
   }
 
+  const access=await c.rpc('portal_access_role');
+  if(access.error||!access.data){
+    $('login').hidden=false;$('mainview').hidden=true;$('login-msg').textContent='Acesso não autorizado pela diretoria.';return;
+  }
   const { data: admin, error } = await c
     .from('training_admins')
     .select('user_id,role')
